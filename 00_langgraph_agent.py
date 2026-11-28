@@ -9,7 +9,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_groq import ChatGroq
-from langchain_community.vectorstores import FAISS
+from langchain_chroma import Chroma
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
@@ -34,7 +34,7 @@ emb = HuggingFaceEmbeddings(
 )
 splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=0)
 chunks = splitter.split_documents(docs)
-store = FAISS.from_documents(chunks, emb)
+store = Chroma.from_documents(chunks, emb)
 
 
 @tool
