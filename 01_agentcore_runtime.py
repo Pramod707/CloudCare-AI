@@ -143,6 +143,19 @@ agent = create_agent(
     system_prompt=system_prompt
 )
 
+#agentcore entrypoint 
+@app.entrypoint
+def agent_invocation(payload,context):
+    """Handle for agent invocation in AgentCore runtime 
+    """
+    print("Received payload",payload)
+    print("Received context",context)
+    # extraction query from payload
+    query = payload.get("prompt","No prompt found in input")
+    ## invoke the agent
+    result = agent.invoke({"messages":[("human",query)]})
+    print("Results :",result)
+    return {"result":result["messages"][-1].content}
+
 if __name__ == "__main__":
-    result = agent.invoke({"messages": [("human", "Explain roaming activation.")]})
-    print(result['messages'][-1].content)
+   app.run()
